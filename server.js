@@ -11,10 +11,6 @@ app.use(usuariosRouter);
 app.use(funcionariosRouter);
 app.use(cargosRouter);
 
-app.get("/", (req, res) => {
-  res.send("Hello, World!");
-});
-
 app.listen(2222, () => {
   console.log("Servidor rodando na porta 2222");
 });
