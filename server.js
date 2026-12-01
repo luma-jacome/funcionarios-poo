@@ -1,8 +1,9 @@
 import express from "express";
 
-import { usuariosRouter } from "./src/routers/usuarios.js"; 
+
 import { funcionariosRouter } from "./src/routers/funcionarios.js"; 
 import { cargosRouter } from "./src/routers/cargos.js"; 
+import { usuariosRouter } from "./src/routers/usuarios.js"; 
 
 const app = express();
 app.use(express.json());
