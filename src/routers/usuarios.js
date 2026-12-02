@@ -94,4 +94,56 @@ usuariosRouter.post("/login", (req, res) => {
     )
 })
 
+usuariosRouter.delete("/excluirUsuario/:id", (req, res) => {
+    const { id } = req.params;
+    const { email, senha } = req.body;
+
+    if (!email || !senha) {
+        return res.status(400).json("Informe o email e a senha!");
+    }
+
+    conn.query(
+        "SELECT * FROM usuarios WHERE id = ? AND email = ?",
+        [id, email],
+        (err, result) => {
+            if (err) {
+                console.error("Erro ao buscar usuário:", err);
+                return res.status(500).json("Erro ao buscar usuário!");
+            }
+
+            if (result.length === 0) {
+                return res.status(401).json("Email ou usuário incorreto!");
+            }
+
+            bcrypt.compare(senha, result[0].senha, (err, senhaCorreta) => {
+                if (err) {
+                    console.error("Erro ao verificar senha:", err);
+                    return res.status(500).json("Erro ao verificar senha!");
+                }
+
+                if (!senhaCorreta) {
+                    return res.status(401).json("Senha incorreta!");
+                }
+
+                conn.query(
+                    "DELETE FROM usuarios WHERE id = ?",
+                    [id],
+                    (err, result) => {
+                        if (err) {
+                            console.error("Erro ao excluir usuário:", err);
+                            return res.status(500).json("Erro ao excluir usuário!");
+                        }
+
+                        if (result.affectedRows > 0) {
+                            res.json("Usuário excluído com sucesso!");
+                        } else {
+                            res.status(404).json("Usuário não encontrado!");
+                        }
+                    }
+                );
+            });
+        }
+    );
+});
+
 export { usuariosRouter };
