@@ -5,7 +5,7 @@ info:
 
 http:
   method: PUT
-  url: http://localhost:2222/atualizarFuncionario/1
+  url: http://localhost:2222/atualizarFuncionario/
   body:
     type: json
     data: |-

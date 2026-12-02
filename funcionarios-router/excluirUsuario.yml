@@ -1,16 +1,17 @@
 info:
-  name: excluirUsuário
+  name: excluirUsuario
   type: http
+  seq: 1
 
 http:
   method: DELETE
-  url: http://localhost:2222/excluirUsuario/3
+  url: http://localhost:2222/excluirUsuario/
   body:
     type: json
     data: |-
       {
         "email": "@gmail.com",
-        "senha": "24"
+        "senha": ""
       }
   auth: inherit
 
