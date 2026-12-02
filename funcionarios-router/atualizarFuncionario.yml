@@ -1,6 +1,7 @@
 info:
   name: atualizarFuncionario
   type: http
+  seq: 1
 
 http:
   method: PUT
@@ -15,7 +16,7 @@ http:
       "telefone": "(88) 9-",
       "dataAdmssão": "//",
       "cargo": "",
-      "salario": 5900
+      "salario": 
       }
   auth: inherit
 
@@ -24,3 +25,4 @@ settings:
   timeout: 0
   followRedirects: true
   maxRedirects: 5
+  forwardAuthorizationHeader: true

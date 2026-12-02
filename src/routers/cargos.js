@@ -14,11 +14,6 @@ cargosRouter.post("/cadastrarCargo", (req, res) => {
                 res.json(`Cargo ${nome} inserido com sucesso!`);
             }}
     );
-
-    // {
-    //   "nome": "",
-    //   "descricao": ""
-    // }
 })
 
 cargosRouter.get("/listarCargos", (req, res) => {

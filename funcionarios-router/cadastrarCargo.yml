@@ -1,17 +1,18 @@
 info:
   name: cadastrarCargo
   type: http
+  seq: 1
 
 http:
   method: POST
   url: http://localhost:2222/cadastrarCargo
   body:
     type: json
-    data: |-
-      {
-        "nome": "teste",
-        "descricao": "testando."
-      }
+    data: |2-
+          {
+            "nome": "",
+            "descricao": ""
+          }
   auth: inherit
 
 settings:

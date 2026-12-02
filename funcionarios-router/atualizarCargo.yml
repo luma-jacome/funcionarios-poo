@@ -1,6 +1,7 @@
 info:
   name: atualizarCargo
   type: http
+  seq: 1
 
 http:
   method: PUT
@@ -9,8 +10,8 @@ http:
     type: json
     data: |-
       {
-        "nome": "testee",
-        "descricao" : "testes aaa"
+        "nome": "",
+        "descricao" : ""
       }
   auth: inherit
 

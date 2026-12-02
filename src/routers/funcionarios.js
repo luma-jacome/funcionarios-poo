@@ -14,16 +14,6 @@ funcionariosRouter.post("/cadastrarFuncionario", (req, res) => {
                 res.json(`Funcionário ${nome} inserido com sucesso!`);
             }}
     );
-
-// {
-//   "nome": "",
-//   "cpf": "..-",
-//   "email": "@gmail.com",
-//   "telefone": "(88) 9-",
-//   "dataAdmssão": "//",
-//   "cargo": "",
-//   "salario": 
-// }
 })
 
 funcionariosRouter.get("/listarFuncionarios", (req, res) => {
