@@ -24,7 +24,6 @@ cargosRouter.get("/listarCargos", (req, res) => {
                 console.error("Erro ao listar cargos:", err);
                 return res.status(500).json("Erro ao listar cargos!");
             }
-
             res.json(result);
         }
     );
@@ -53,9 +52,11 @@ cargosRouter.get("/consultarCargos/:id", (req, res) => {
 cargosRouter.put("/atualizarCargo/:id", (req, res) => {
     const { id } = req.params;
     const { nome, descricao } = req.body;
-
     conn.query(
-        "UPDATE cargos SET nome = ?, descricao = ? WHERE id = ?",
+        `UPDATE cargos SET
+            nome = COALESCE(?, nome),
+            descricao = COALESCE(?, descricao)
+        WHERE id = ?`,
         [nome, descricao, id],
         (err, result) => {
             if (err) {

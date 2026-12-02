@@ -24,7 +24,6 @@ funcionariosRouter.get("/listarFuncionarios", (req, res) => {
                 console.error("Erro ao listar funcionários:", err);
                 return res.status(500).json("Erro ao listar funcionários!");
             }
-
             res.json(result);
         }
     );
@@ -55,7 +54,15 @@ funcionariosRouter.put("/atualizarFuncionario/:id", (req, res) => {
     const { nome, cpf, email, telefone, dataAdmissao, cargo, salario } = req.body;
 
     conn.query(
-        "UPDATE funcionarios SET nome = ?, cpf = ?, email = ?, telefone = ?, dataAdmissao = ?, cargo = ?, salario = ? WHERE id = ?",
+        `UPDATE funcionarios SET
+            nome = COALESCE(?, nome),
+            cpf = COALESCE(?, cpf),
+            email = COALESCE(?, email),
+            telefone = COALESCE(?, telefone),
+            dataAdmissao = COALESCE(?, dataAdmissao),
+            cargo = COALESCE(?, cargo),
+            salario = COALESCE(?, salario)
+        WHERE id = ?`,
         [nome, cpf, email, telefone, dataAdmissao, cargo, salario, id],
         (err, result) => {
             if (err) {
@@ -91,6 +98,5 @@ funcionariosRouter.delete("/excluirFuncionario/:id", (req, res) => {
         }
     );
 });
-
 
 export { funcionariosRouter };
